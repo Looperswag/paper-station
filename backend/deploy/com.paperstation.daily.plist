@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS LaunchAgent：每晚 22:00 自动跑「采集→排名→分析→邮件+微信推送+本地 md 归档」。
+  机器休眠错过 22:00 会在下次唤醒时补跑一次。
+
+  安装（把本文件拷到 ~/Library/LaunchAgents/ 后）：
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.paperstation.daily.plist
+  立即手动跑一次（会真的推送）：
+    launchctl kickstart -k gui/$(id -u)/com.paperstation.daily
+  查看状态 / 卸载：
+    launchctl print gui/$(id -u)/com.paperstation.daily
+    launchctl bootout gui/$(id -u)/com.paperstation.daily
+  日志：backend/data/launchd.out.log 与 launchd.err.log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.paperstation.daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/hgj/Desktop/论文阅读/backend/.venv/bin/python</string>
+        <string>/Users/hgj/Desktop/论文阅读/backend/scripts/run_once.py</string>
+        <string>--push</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/hgj/Desktop/论文阅读/backend</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>22</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>/Users/hgj/Desktop/论文阅读/backend/data/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/hgj/Desktop/论文阅读/backend/data/launchd.err.log</string>
+</dict>
+</plist>

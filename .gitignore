@@ -1,0 +1,51 @@
+# ---- Secrets / local env ----
+.env
+.env.local
+*.local
+
+# ---- 个人画像（含真实身份/兴趣，勿提交；用 interests.example.md 作模板） ----
+backend/profile/interests.md
+backend/profile/notes/*.md
+
+# ---- 个人文章草稿 / 资料（放在仓库根，勿随项目发布） ----
+/*.pdf
+/untitled-wechat-article-*/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Data / runtime artifacts ----
+data/
+*.db
+*.sqlite3
+models_cache/
+.cache/
+# digest 本地归档输出（file_output 生成）/ 公众号阅读产物
+digests/
+wechat_reads/
+
+# ---- Node / Next.js ----
+node_modules/
+web/.next/
+web/out/
+web/build/
+web/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ---- OS / editor ----
+.DS_Store
+.idea/
+.vscode/
+*.swp

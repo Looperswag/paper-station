@@ -1,0 +1,42 @@
+# ============================================================================
+# 前沿论文情报站 · 后端依赖
+#
+# 设计原则：核心依赖保持精简，重型/可选依赖默认注释关闭，缺失时整条流水线
+# 走优雅降级（fallback），保证 `scripts/run_once.py` 在最小安装下也能跑通。
+# ============================================================================
+
+# ---- 核心运行时（采集 -> 去重 -> 排名 -> digest 必需） ----
+requests>=2.31
+feedparser>=6.0
+rapidfuzz>=3.6
+numpy>=1.26
+pydantic>=2.6
+python-dateutil>=2.9
+
+# ---- Web API（P2+ 阅读工作台后端） ----
+fastapi>=0.110
+uvicorn[standard]>=0.29
+
+# ---- 定时调度（每日采集 + 22:00 推送） ----
+APScheduler>=3.10
+
+# ---- LLM：DeepSeek V4 Pro（OpenAI 兼容）。缺失时降级为抽取式摘要 ----
+openai>=1.30
+
+# ---- 正文抽取（可选：缺失时 enrich 降级为仅摘要） ----
+beautifulsoup4>=4.12
+lxml>=5.2
+trafilatura>=1.9
+
+# ---- Embedding（BGE-M3 语义向量；缺失时降级为 hashing 伪向量，跨语言/语义会失效） ----
+# 需要 ~2GB（含 torch）。切换模型后须运行 scripts/reembed.py 重建向量缓存。
+sentence-transformers>=3.0   # BGE-M3
+
+# ---- 导出（P4：weasyprint 需系统 cairo/pango 库） ----
+# weasyprint>=62
+# python-docx>=1.1
+
+# ---- 开发 / 测试 ----
+pytest>=8.2
+pytest-asyncio>=0.23
+pytest-cov>=5.0
